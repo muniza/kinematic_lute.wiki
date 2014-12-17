@@ -8,6 +8,9 @@ The kinematic lute is a project part of the Orpheus and Eurydice: Electromechani
 * [Nicholas LaBarbera](https://github.com/nlab)
 * Nino Amazzurco
 * Eunil Kim
+
 ***
 # Technical Overview 
-The system consists of a Beaglebone Black that is used to play audio files
+![System Overview](https://github.com/muniza/kinematic_lute/blob/master/system.jpg)
+
+The system consists of 

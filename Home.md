@@ -26,7 +26,21 @@ The base station is made from ABS and 3d printed on a dimension elite 3d printer
 * Code for Wireless RX
 
 ### Beaglebone Black Setup
+We used the beaglebone black revision C. We ran everything off the SD card and not the eMMC so that we can easily modify the files. To always boot off of the SD card, we need to remove the MLO boot file from the eMMC. To do this we first burn an image to the SD card. We used the [latest angstrom image](https://s3.amazonaws.com/angstrom/demo/beaglebone/Angstrom-Cloud9-IDE-GNOME-eglibc-ipk-v2012.12-beaglebone-2013.06.20.img.xz) found on beagleboard website. Once we boot off the SD card, we can make a tmp directory for mounting the eMMC image and then mount it. It should be located at /dev/mmcblk1p1. We just need to mount that to tmp and rename MLO to MLO.old. Then we can unmount it. We can test by restarting the beaglebone and ensuring that it always boots off the sd card and not the eMMC.
 
+Next we need to automatically login so we edit the file 
+`/etc/systemd/system/getty.target.wants/serial-getty@ttyO*.service`
+and change the line
+`ExecStart=-/sbin/getty 115200 %I`
+to
+`ExecStart=-/sbin/getty -a root 115200 %I`
+We can then run `reboot` and it should say we automatically logged in. 
+
+We now need to install the Adafruit BBIO library so that we can easily use interrupts on the beaglebone black. To do this we need internet and the easiest way is internet tethering through the usb cable. We can connect the beaglebone to our computer through a usb and run `ifconfig`. We should see the beaglebone pop up as an ethernet (mine was eth7). We can then setup our internet route `sudo iptables --table nat --append POSTROUTING --out-interface eth0 -j MASQUERADE`. We replace eth0 with our ethernet interface (not the beaglebone one). We can setup forwarding on iptables `sudo iptables --append FORWARD --in-interface eth7 -j ACCEPT`. We replace eth7 with the beaglebone ethernet numeration. Then we can turn on ip forwarding by writing a `1` to `/proc/sys/net/ipv4/ip_forward` in sudo. Then just to be sure we can run `sudo iptables -A POSTROUTING -t nat -j MASQUERADE`. 
+
+On the beaglebone black, we can run `route add default gw 192.168.7.1` and add `nameserver 8.8.8.8` as a newline to `/etc/resolve.conf`. We can then test by `ping google.com`. We should receive packets. 
+
+Now we can install the Adafruit BBIO library by 
 
 ## Problems and Solutions
 The automatic gain control on the TPA2017D2 amplifier requires some "warm-up" time before it can reach the peak volume. It is recommended to play a few sounds before the performance. 

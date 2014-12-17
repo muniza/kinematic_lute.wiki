@@ -47,6 +47,8 @@ Now we can install the Adafruit BBIO library by running `/usr/bin/ntpdate -b -s 
 
 We can now setup the startup script to run our python file everytime we startup using a crontab. First we can clone the repository on the beaglebone `git clone https://github.com/muniza/kinematic_lute`. Then we can cd to the kinematic_lute directory and run `crontab -e`. We can then add the lines `@reboot python /home/root/kinematic_lute/launcher.py &`. We can now reset the beaglebone and it should run the script automatically. 
 
+Lastly we need to setup mixing by copying the file `/home/root/kinematic_lute/.asoundrc` to `/home/root/.asoundrc`. This sets up sound to be mixed using the native alsa mixer plugin on the usb audio codec.
+
 ## Problems and Solutions
 The automatic gain control on the TPA2017D2 amplifier requires some "warm-up" time before it can reach the peak volume. It is recommended to play a few sounds before the performance. 
 

@@ -40,7 +40,9 @@ We now need to install the Adafruit BBIO library so that we can easily use inter
 
 On the beaglebone black, we can run `route add default gw 192.168.7.1` and add `nameserver 8.8.8.8` as a newline to `/etc/resolve.conf`. We can then test by `ping google.com`. We should receive packets. 
 
-Now we can install the Adafruit BBIO library by 
+Now we can install the Adafruit BBIO library by running `/usr/bin/ntpdate -b -s -u pool.ntp.org`. If no errors, then we can install the Adafruit BBIO with `opkg update && opkg install python-pip python-setuptools python-smbus`. Once that clears, we can run `pip install Adafruit_BBIO`. If there are no errors then the install should be working fine. 
+
+We can now setup the startup script to run our python file everytime we startup using a crontab. First we can clone the repository on the beaglebone `git clone https://github.com/muniza/kinematic_lute`. Then we can cd to the kinematic_lute directory and run `crontab -e`. We can then add the lines `@reboot python /home/root/kinematic_lute/launcher.py &`. We can now reset the beaglebone and it should run the script automatically. 
 
 ## Problems and Solutions
 The automatic gain control on the TPA2017D2 amplifier requires some "warm-up" time before it can reach the peak volume. It is recommended to play a few sounds before the performance. 

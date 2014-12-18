@@ -30,17 +30,21 @@ Side View Cross Section:![side view](https://github.com/muniza/kinematic_lute/bl
 The system consists of two large parts: Remote and Base Station. 
 ## Remote
 The remote is made of PLA and 3d printed on a makerbot. It was designed to house a 1Ah 2 cell lipo battery, a lightly sanded acrlic rod for lighting effects, a SPST switch, a 5v voltage regulator, three push buttons, a single neopixel led, an atmega32u4 development board, and a wireless module designed for that development board. The microcontroller powers on when the switch is set to the on position. It runs code that sets the light to white and waits for a button press. When a button is pressed, it triggers an interrupt that then checks which pin is high and sends that data over a wireless link to the base station. Details can be found below:
-* BOM
-* Code for Wireless TX
+* BOM for Remote
+* [Code for Wireless TX](https://github.com/muniza/kinematic_lute/blob/master/tx/main.c)
 
-Remote Schematic is below:
+The mechanical design files in Solidworks format can be found in the [zip file](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Handheld2.zip?raw=true)
+
+Remote electrical schematic is below:
 ![Remote Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/remote_schematic.png)
 
 ## Base Station
 The base station is made from ABS and 3d printed on a dimension elite 3d printer in six different pieces and molded together by melting acetone and sanding/painting the interface. It was designed to house a 2.2Ah 2 cell lipo battery, 53 lightly sanded acrylic rods for lighting effects, 53 neopixel leds, a SPST switch, four 5v regulators, two atmega32u4 development boards, a wireless module for the atmega32u4, a beaglebone black development board, a [custom-made usb audio codec](https://github.com/surveycorps/e_apro/tree/master/audio), a 3.1W audio amplifier, and 2W RMS speakers. When the switch is activated, it powers on the wireless microcontroller that checks for signals on the link caused by button presses on the remote. When a signal is caught, it sets three pins high/low. The microcontroller that controls the lights checks its pins for high/low and runs a light sequence that corresponds to the music that will be played. At the same time, the beaglebone black runs a startup script that checks its pins for high/low and plays music depending on the pins' signals. This way, when a button is pressed, there is both lights and sound. The atmega32u4 that controls the lights is programmed through the Arduino IDE because Adafruit wrote a nice library that makes controlling the LED's very easy. Details on parts used and microcontroller code can be found below:
-* BOM
-* Code for Light Microcontroller
-* Code for Wireless RX
+* BOM for Base Station
+* [Code for Light Microcontroller](https://github.com/muniza/kinematic_lute/blob/master/lights/lute_lightshow.ino)
+* [Code for Wireless RX](https://github.com/muniza/kinematic_lute/blob/master/rx/main.c)
+
+The mechanical design files in Solidworks format can be found in the [zip file](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Assem1.zip?raw=true)
 
 Base Station Schematic is below:
 ![Base Station Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/base_schematic.png)

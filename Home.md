@@ -11,7 +11,7 @@ The kinematic lute is a project part of the Orpheus and Eurydice: Electromechani
 
 ***
 # Technical Details
-![System Overview](https://github.com/muniza/kinematic_lute/blob/master/system.jpg)
+![System Overview](https://github.com/muniza/kinematic_lute/blob/master/images/system.jpg)
 
 The system consists of two large parts: Remote and Base Station. 
 ## Remote

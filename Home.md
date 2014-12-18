@@ -12,6 +12,12 @@ The kinematic lute is a project part of the Orpheus and Eurydice: Electromechani
 ***
 # Gallery
 
+Video Demonstration:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=C4zP0aUcJtM
+" target="_blank"><img src="http://img.youtube.com/vi/C4zP0aUcJtM/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="720" height="540" border="10" /></a>
+
 ## Design Renderings
 Architect's Vision:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_start.png)
 
@@ -79,7 +85,3 @@ The automatic gain control on the TPA2017D2 amplifier requires some "warm-up" ti
 Although we had a charging port for the base station, it was covered up by paint so could not be used. It is recommened to have a charging port as the base station draws about 1.3 Amps when all the lights are on so can readily drain batteries.  
 
 The remote is set to only send one packet for every button pressed. If the packet misses due to a noisy area or being out of range, then the lights and sound will not activate. During the show this caused many problems because the actor would press the button a number of times but the base station never received anything due to the large amount of noise in the room. A way to fix this is to set a flag for acknowledgement of a button press. This requires us to set the link as full duplex instead of simplex so that if a packet misses, the remote will continue to send the same data until the base station receives it and sends back an acknowledgment.
-
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=QMlXuT7gd1I
-" target="_blank"><img src="http://img.youtube.com/vi/QMlXuT7gd1I/0.jpg" 
-alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>

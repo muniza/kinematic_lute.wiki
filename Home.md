@@ -19,11 +19,17 @@ The remote is made of PLA and 3d printed on a makerbot. It was designed to house
 * BOM
 * Code for Wireless TX
 
+Remote Schematic is below:
+![Remote Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/remote_schematic.png)
+
 ## Base Station
 The base station is made from ABS and 3d printed on a dimension elite 3d printer in six different pieces and molded together by melting acetone and sanding/painting the interface. It was designed to house a 2.2Ah 2 cell lipo battery, 53 lightly sanded acrylic rods for lighting effects, 53 neopixel leds, a SPST switch, four 5v regulators, two atmega32u4 development boards, a wireless module for the atmega32u4, a beaglebone black development board, a custom-made usb audio codec, a 3.1W audio amplifier, and 2W RMS speakers. When the switch is activated, it powers on the wireless microcontroller that checks for signals on the link caused by button presses on the remote. When a signal is caught, it sets three pins high/low. The microcontroller that controls the lights checks its pins for high/low and runs a light sequence that corresponds to the music that will be played. At the same time, the beaglebone black runs a startup script that checks its pins for high/low and plays music depending on the pins' signals. This way, when a button is pressed, there is both lights and sound. The atmega32u4 that controls the lights is programmed through the Arduino IDE because Adafruit wrote a nice library that makes controlling the LED's very easy. Details on parts used and microcontroller code can be found below:
 * BOM
 * Code for Light Microcontroller
 * Code for Wireless RX
+
+Base Station Schematic is below:
+![Base Station Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/base_schematic.png)
 
 ### Programming the Microcontrollers
 The atmega32u4 can be programmed by flashing hex files to it. We first need to install a few packages: `sudo apt-get install gcc-avr avrdude avr-libc dfu-programmer`. We can then cd to the kinematic_lute directory and run `make`. Then we can connect the board and put it into bootloader mode and run `sudo make flash` to put the hex file on the atmega32u4. This works for the tx and the rx. The microcontroller that handles the lights works a little differently. We are running the arduino ide which can be installed by `sudo apt-get install arduino-core`. Then we can get the adafruit neopixel library `git clone https://github.com/adafruit/Adafruit_NeoPixel` and add the library to our arduino library path. Then we can setup the arduino program to show us where the hex file is being produced by checking the `file->preferences->show verbose output during compilation`. We can then open the light.ino file and compile it. We should see a location `/tmp/build8192839214***/light.cpp.hex`. We can cd to that directory and run `sudo dfu-programmer atmega32u4 erase` and then `sudo dfu-programmer atmega32u4 flash light.cpp.hex`.
@@ -55,3 +61,7 @@ The automatic gain control on the TPA2017D2 amplifier requires some "warm-up" ti
 Although we had a charging port for the base station, it was covered up by paint so could not be used. It is recommened to have a charging port as the base station draws about 1.3 Amps when all the lights are on so can readily drain batteries.  
 
 The remote is set to only send one packet for every button pressed. If the packet misses due to a noisy area or being out of range, then the lights and sound will not activate. During the show this caused many problems because the actor would press the button a number of times but the base station never received anything due to the large amount of noise in the room. A way to fix this is to set a flag for acknowledgement of a button press. This requires us to set the link as full duplex instead of simplex so that if a packet misses, the remote will continue to send the same data until the base station receives it and sends back an acknowledgment.
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=QMlXuT7gd1I
+" target="_blank"><img src="http://img.youtube.com/vi/QMlXuT7gd1I/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>

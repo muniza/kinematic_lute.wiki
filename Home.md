@@ -13,20 +13,15 @@ The kinematic lute is a project part of the Orpheus and Eurydice: Electromechani
 # Gallery
 
 ## Design Renderings
-Architect's Vision:
-![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_start.png)
+Architect's Vision:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_start.png)
 
-Architect's Rendering:
-![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_architect.png)
+Architect's Rendering:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_architect.png)
 
-Side View Rendering:
-![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_side.png)
+Side View Rendering:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_side.png)
 
-Top View Rendering:
-![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_top.png)
+Top View Rendering:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_top.png)
 
-Side View Opening:
-![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_open.png)
+Side View Cross Section:![side view](https://github.com/muniza/kinematic_lute/blob/master/images/base_open.png)
 
 ***
 # Technical Details

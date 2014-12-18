@@ -32,8 +32,8 @@ The system consists of two large parts: Remote and Base Station.
 The remote is made of PLA and 3d printed on a makerbot. It was designed to house a 1Ah 2 cell lipo battery, a lightly sanded acrlic rod for lighting effects, a SPST switch, a 5v voltage regulator, three push buttons, a single neopixel led, an atmega32u4 development board, and a wireless module designed for that development board. The microcontroller powers on when the switch is set to the on position. It runs code that sets the light to white and waits for a button press. When a button is pressed, it triggers an interrupt that then checks which pin is high and sends that data over a wireless link to the base station. Details can be found below:
 * BOM for Remote
 * [Code for Wireless TX](https://github.com/muniza/kinematic_lute/blob/master/tx/main.c)
-
-The mechanical design files in Solidworks format can be found in the [zip file](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Handheld2.zip?raw=true)
+* [Mechanical Design Files](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Handheld2.zip?raw=true)
+* [Electrical Schematic](https://raw.githubusercontent.com/muniza/kinematic_lute/master/schematics/remote.sch)
 
 Remote electrical schematic is below:
 ![Remote Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/remote_schematic.png)
@@ -43,8 +43,8 @@ The base station is made from ABS and 3d printed on a dimension elite 3d printer
 * BOM for Base Station
 * [Code for Light Microcontroller](https://github.com/muniza/kinematic_lute/blob/master/lights/lute_lightshow.ino)
 * [Code for Wireless RX](https://github.com/muniza/kinematic_lute/blob/master/rx/main.c)
-
-The mechanical design files in Solidworks format can be found in the [zip file](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Assem1.zip?raw=true)
+* [Mechanical Design Files](https://github.com/muniza/kinematic_lute/blob/master/mechanical/Lute_Assem1.zip?raw=true)
+* [Electrical Schematic](https://raw.githubusercontent.com/muniza/kinematic_lute/master/schematics/base_station.sch)
 
 Base Station Schematic is below:
 ![Base Station Schematic](https://github.com/muniza/kinematic_lute/blob/master/images/base_schematic.png)
